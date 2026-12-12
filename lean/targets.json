@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010321-7891-IncompressiblyIncompatibleMeasurementsFormAConvexSet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite dimension $d>2$, finite set $X$ of measurement settings, and family of finite outcome sets $(A_x)_{x\\in X}$, keep the setting and outcome labels fixed. Is the set of POVM assemblages on $\\mathbb C^d$ with these labels and with incompressible incompatibility convex under entrywise real convex combinations?",
+          "title": "Is the class of incompressibly incompatible measurements convex?",
+          "value": "The conjecture asks how mixing measurement effects interacts with the disappearance of incompatibility under every proper subspace compression."
+        },
+        "zh": {
+          "statement": "任取有限维数 $d>2$、有限测量设置集 $X$ 和有限结果集族 $(A_x)_{x\\in X}$，固定设置和结果的标签。在 $\\mathbb C^d$ 上使用这些标签且具有不可压缩不相容性的 POVM 族，在逐项取实凸组合的运算下是否构成凸集？",
+          "title": "具有不可压缩不相容性的测量族构成凸集吗？",
+          "value": "该猜想考察混合测量效应与不相容性在每个真子空间压缩下消失之间的关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roope Uola",
+          "Tristan Kraft",
+          "Sébastien Designolle",
+          "Nikolai Miklin",
+          "Armin Tavakoli",
+          "Juha-Pekka Pellonpää",
+          "Otfried Gühne",
+          "Nicolas Brunner"
+        ],
+        "locator": "Page eight, Section Six, Conclusions, the convexity expectation in the paragraph beginning Another direction. See Section Three, subsection A, for the definition.",
+        "path": "README.md",
+        "prior_credit": "Uola and coauthors proposed convexity and supplied an incompressibly incompatible qutrit assemblage in Appendix A. Averaging its outcome relabelings gives a counterexample to convexity under the paper's definition.",
+        "revision": "757dfcf1e3fa01a2509916388bc2e6e3dd87b189",
+        "sha256": "83806da32851cbd73502dd5595d463ca06651460e3dccf6563985892bcb02f10"
+      },
+      "state": "preparing",
+      "target_digest": "e4edfa4ecdc6b91125fceae7f2649a8f7116400458c43addc1e1fff67c291cc8"
+    }
+  }
 }
