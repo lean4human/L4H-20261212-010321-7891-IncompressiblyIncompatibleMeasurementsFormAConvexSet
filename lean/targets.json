@@ -24,6 +24,30 @@
           "value": "该猜想考察混合测量效应与不相容性在每个真子空间压缩下消失之间的关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The first nontrivial compression is to dimension two. Scalar compressions are jointly measurable by taking the product of their outcome distributions. Equal-dimension maps are outside the proper-compression condition. The convex combination includes both endpoints.",
+        "correspondence": {
+          "conclusion": "For each choice of dimension and labels the entire strict class is closed under entrywise convex combinations with real weights.",
+          "correspondence": "The dependent family represents labelled effects, a dependent function represents one parent outcome list, and a rectangular matrix with orthonormal columns represents the embedded subspace. Its adjoint conjugation gives the paper’s truncation in an orthonormal basis.",
+          "definitions": "Section Two provides normalized positive effects and the parent POVM marginal criterion. Section Three, subsection A defines the strict class by ambient incompatibility and compatibility under every proper compression.",
+          "hypotheses": "Fix the finite ambient dimension above two and finite dependent outcome labels. A class member satisfies pointwise positivity, per-setting normalization, ambient incompatibility, and joint measurability for every allowed isometric compression.",
+          "reviewer": "site-review-GDpiuSJHdJzP3x-ozC_QnqCqz1FwrE2tczYFaHHU_6Y",
+          "scope": "The proposition formalizes the positive convexity conjecture. The following question about the other classes and the preceding question about the existence of examples at prescribed dimensions have separate scopes.",
+          "source_statement": "The second sentence starting within the “Another direction” paragraph of Section Six on page eight conjectures convexity of the incompressibly incompatible class."
+        },
+        "dependencies": "The target uses Mathlib matrix positivity, finite sums, adjoints, and real convexity with the ComplexOrder scope. The paper’s Appendix A establishes a witness used in the import record’s separate disproof argument.",
+        "domains": "The matrix indices describe finite complex Hilbert spaces. Real scalars act entrywise on effects. Finite setting and outcome types can represent every finite labelled scenario.",
+        "evidence": {
+          "audit_sha256": "793757e719814eae56a4487ad1148ef0dca91864f61e56410d63b0c969100894",
+          "owner_pull_request": 1,
+          "proposal_sha256": "86e80a5add5f78ed7f00aa04cc1b72355b53a9baa8d269efe75f27ab3d609a68"
+        },
+        "nonvacuity": "Appendix A, Observation One, together with the construction in Section Three, subsection A, gives ambient incompatibility in dimension three with compatibility on every two-dimensional subspace. Thus some fixed-label class has an element.",
+        "preparer": "site-publication-dd1c36bfe8c6064afaf6e9f8cbc6ac6e455fa8fc",
+        "reviewer": "site-review-GDpiuSJHdJzP3x-ozC_QnqCqz1FwrE2tczYFaHHU_6Y",
+        "source_sha256": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355",
+        "target_digest": "b53f6494db5c7171079bb2f05a099cb22bb9ec31b5655a43d43a322321ad2795"
+      },
       "source": {
         "authors": [
           "Roope Uola",
@@ -41,7 +65,7 @@
         "revision": "dd1c36bfe8c6064afaf6e9f8cbc6ac6e455fa8fc",
         "sha256": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b53f6494db5c7171079bb2f05a099cb22bb9ec31b5655a43d43a322321ad2795"
     }
   }
