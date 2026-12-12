@@ -18,6 +18,20 @@ The assemblage $M$ has incompressible incompatibility if $M$ is incompatible on 
 
 For two assemblages with the fixed labels and any $t\in[0,1]$, their convex combination has effects $tM_{a\mid x}+(1-t)N_{a\mid x}$.
 
+## Source attribution
+
+Authors: Roope Uola, Tristan Kraft, Sébastien Designolle, Nikolai Miklin, Armin Tavakoli, Juha-Pekka Pellonpää, Otfried Gühne, Nicolas Brunner
+
+Location: Page eight, Section Six, Conclusions, the convexity expectation in the paragraph beginning Another direction. See Section Three, subsection A, for the definition.
+
+Uola and coauthors proposed convexity and supplied an incompressibly incompatible qutrit assemblage in Appendix A. Averaging its outcome relabelings gives a counterexample to convexity under the paper's definition.
+
+Previous manuscript commit: `757dfcf1e3fa01a2509916388bc2e6e3dd87b189`
+
+## 中文题面
+
+任取有限维数 $d>2$、有限测量设置集 $X$ 和有限结果集族 $(A_x)_{x\in X}$，固定设置和结果的标签。在 $\mathbb C^d$ 上使用这些标签且具有不可压缩不相容性的 POVM 族，在逐项取实凸组合的运算下是否构成凸集？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

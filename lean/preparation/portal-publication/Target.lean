@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped ComplexOrder
+
 def wishpool_target_prop : Prop := by
   classical
   let isPOVM (m : ℕ) (A : Type) [Fintype A]
