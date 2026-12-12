@@ -38,11 +38,11 @@
         "locator": "Page eight, Section Six, Conclusions, the convexity expectation in the paragraph beginning Another direction. See Section Three, subsection A, for the definition.",
         "path": "README.md",
         "prior_credit": "Uola and coauthors proposed convexity and supplied an incompressibly incompatible qutrit assemblage in Appendix A. Averaging its outcome relabelings gives a counterexample to convexity under the paper's definition.",
-        "revision": "757dfcf1e3fa01a2509916388bc2e6e3dd87b189",
-        "sha256": "83806da32851cbd73502dd5595d463ca06651460e3dccf6563985892bcb02f10"
+        "revision": "dd1c36bfe8c6064afaf6e9f8cbc6ac6e455fa8fc",
+        "sha256": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355"
       },
       "state": "preparing",
-      "target_digest": "e4edfa4ecdc6b91125fceae7f2649a8f7116400458c43addc1e1fff67c291cc8"
+      "target_digest": "b53f6494db5c7171079bb2f05a099cb22bb9ec31b5655a43d43a322321ad2795"
     }
   }
 }
