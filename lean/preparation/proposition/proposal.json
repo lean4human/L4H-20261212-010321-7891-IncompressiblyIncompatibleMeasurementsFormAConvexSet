@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite dimension $d>2$, finite set $X$ of measurement settings, and family of finite outcome sets $(A_x)_{x\\in X}$, keep the setting and outcome labels fixed.",
+      "id": "finite-label-domains",
+      "lean_fragment": "exact ∀ (d : ℕ), 2 < d →\n    ∀ (X : Type) [Fintype X] (A : X → Type) [∀ x, Fintype (A x)],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM assemblage is a family $M=(M_{a\\mid x})_{x\\in X,\\,a\\in A_x}$ of Hermitian positive semidefinite operators satisfying $\\sum_{a\\in A_x}M_{a\\mid x}=I_d$ for every $x$.",
+      "id": "povm-effects-and-normalization",
+      "lean_fragment": "(∀ a, Matrix.PosSemidef (effects a)) ∧ Finset.univ.sum effects = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In any ambient dimension, an assemblage is jointly measurable if it has a parent POVM $(G_g)_{g\\in\\prod_{x\\in X} A_x}$ with marginals $M_{a\\mid x}=\\sum_{g:\\,g(x)=a}G_g$ for every $x$ and $a\\in A_x$.",
+      "id": "joint-parent-and-marginals",
+      "lean_fragment": "∃ G : ((x : X) → A x) → Matrix (Fin m) (Fin m) ℂ,\n      isPOVM m ((x : X) → A x) G ∧\n        ∀ x a,\n          (Finset.univ.filter (fun (g : (x : X) → A x) => g x = a)).sum G = M x a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The assemblage $M$ has incompressible incompatibility if $M$ is incompatible on $\\mathbb C^d$",
+      "id": "ambient-incompatibility",
+      "lean_fragment": "(∀ x, isPOVM d (A x) (M x)) ∧\n        ¬ jointlyMeasurable d X A M ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n$ with $2\\le n<d$ and every isometry $V:\\mathbb C^n\\to\\mathbb C^d$ with $V^\\dagger V=I_n$, the compressed assemblage $(V^\\dagger M_{a\\mid x}V)_{a,x}$ is jointly measurable.",
+      "id": "all-proper-subspace-compressions",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n → n < d →\n          ∀ V : Matrix (Fin d) (Fin n) ℂ, Matrix.conjTranspose V * V = 1 →\n            jointlyMeasurable n X A (fun x a => Matrix.conjTranspose V * M x a * V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the set of POVM assemblages on $\\mathbb C^d$ with these labels and with incompressible incompatibility convex under entrywise real convex combinations?",
+      "id": "real-convexity",
+      "lean_fragment": "Convex ℝ { M : (x : X) → A x → Matrix (Fin d) (Fin d) ℂ |",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd1c36bfe8c6064afaf6e9f8cbc6ac6e455fa8fc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition tests convexity for every allowed ambient dimension and every choice of finite setting and outcome labels. It requires a joint parent after every allowed compression and excludes assemblages that already have a joint parent in the ambient space.",
+      "credit": "Roope Uola, Tristan Kraft, Sébastien Designolle, Nikolai Miklin, Armin Tavakoli, Juha-Pekka Pellonpää, Otfried Gühne, and Nicolas Brunner stated the convexity conjecture in their conclusions. Appendix A of their paper supplies the qutrit example used as the starting point for the outcome relabeling argument in the import record.",
+      "motivation": "Mixing two measurement assemblages is a way to randomize between measurement procedures. The question asks whether this mixing preserves incompatibility that disappears under every proper subspace compression.",
+      "statement": "For every finite dimension $d>2$, finite set $X$ of measurement settings, and family of finite outcome sets $(A_x)_{x\\in X}$, keep the setting and outcome labels fixed. Is the set of POVM assemblages on $\\mathbb C^d$ with these labels and with incompressible incompatibility convex under entrywise real convex combinations?",
+      "title": "Is the class of incompressibly incompatible measurements convex?"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个允许的整体维数和每组有限设置与结果标签检验凸性。类成员在整体空间不存在联合母测量，经任一允许的子空间压缩后则存在联合母测量。",
+      "credit": "Roope Uola 等八位作者在论文结论中提出凸性猜想，并在附录 A 给出具有不可压缩不相容性的三维例子。导入记录以该例为起点，通过结果重标号给出否证论证。",
+      "motivation": "混合测量族可以表示在不同测量程序之间随机选择。原题追问这种混合能否保持一类特殊的不相容性，即压缩到任意真子空间后都会消失的不相容性。",
+      "statement": "任取有限维数 $d>2$、有限测量设置集 $X$ 和有限结果集族 $(A_x)_{x\\in X}$，固定设置和结果的标签。在 $\\mathbb C^d$ 上使用这些标签且具有不可压缩不相容性的 POVM 族，在逐项取实凸组合的运算下是否构成凸集？",
+      "title": "具有不可压缩不相容性的测量族构成凸集吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010321-7891-IncompressiblyIncompatibleMeasurementsFormAConvexSet",
+  "review_scope": {
+    "boundary_cases": "The first nontrivial compression is to dimension two. Scalar compressions are jointly measurable by taking the product of their outcome distributions. Equal-dimension maps are outside the proper-compression condition. The convex combination includes both endpoints.",
+    "correspondence": {
+      "conclusion": "For each choice of dimension and labels the entire strict class is closed under entrywise convex combinations with real weights.",
+      "correspondence": "The dependent family represents labelled effects, a dependent function represents one parent outcome list, and a rectangular matrix with orthonormal columns represents the embedded subspace. Its adjoint conjugation gives the paper’s truncation in an orthonormal basis.",
+      "definitions": "Section Two provides normalized positive effects and the parent POVM marginal criterion. Section Three, subsection A defines the strict class by ambient incompatibility and compatibility under every proper compression.",
+      "hypotheses": "Fix the finite ambient dimension above two and finite dependent outcome labels. A class member satisfies pointwise positivity, per-setting normalization, ambient incompatibility, and joint measurability for every allowed isometric compression.",
+      "reviewer": "site-review-GDpiuSJHdJzP3x-ozC_QnqCqz1FwrE2tczYFaHHU_6Y",
+      "scope": "The proposition formalizes the positive convexity conjecture. The following question about the other classes and the preceding question about the existence of examples at prescribed dimensions have separate scopes.",
+      "source_statement": "The second sentence starting within the “Another direction” paragraph of Section Six on page eight conjectures convexity of the incompressibly incompatible class."
+    },
+    "dependencies": "The target uses Mathlib matrix positivity, finite sums, adjoints, and real convexity with the ComplexOrder scope. The paper’s Appendix A establishes a witness used in the import record’s separate disproof argument.",
+    "domains": "The matrix indices describe finite complex Hilbert spaces. Real scalars act entrywise on effects. Finite setting and outcome types can represent every finite labelled scenario.",
+    "nonvacuity": "Appendix A, Observation One, together with the construction in Section Three, subsection A, gives ambient incompatibility in dimension three with compatibility on every two-dimensional subspace. Thus some fixed-label class has an element.",
+    "preparer": "site-publication-dd1c36bfe8c6064afaf6e9f8cbc6ac6e455fa8fc",
+    "reviewer": "site-review-GDpiuSJHdJzP3x-ozC_QnqCqz1FwrE2tczYFaHHU_6Y",
+    "source_sha256": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355",
+    "target_digest": "b53f6494db5c7171079bb2f05a099cb22bb9ec31b5655a43d43a322321ad2795"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roope Uola",
+      "Tristan Kraft",
+      "Sébastien Designolle",
+      "Nikolai Miklin",
+      "Armin Tavakoli",
+      "Juha-Pekka Pellonpää",
+      "Otfried Gühne",
+      "Nicolas Brunner"
+    ],
+    "locator": "Page eight, Section Six, Conclusions, the convexity expectation in the paragraph beginning Another direction. See Section Three, subsection A, for the definition.",
+    "path": "README.md",
+    "prior_credit": "Uola and coauthors proposed convexity and supplied an incompressibly incompatible qutrit assemblage in Appendix A. Averaging its outcome relabelings gives a counterexample to convexity under the paper's definition.",
+    "revision": "dd1c36bfe8c6064afaf6e9f8cbc6ac6e455fa8fc",
+    "sha256": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355"
+  },
+  "source_digest": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355",
+  "sources": {
+    "README.md": {
+      "sha256": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let isPOVM (m : ℕ) (A : Type) [Fintype A]\n      (effects : A → Matrix (Fin m) (Fin m) ℂ) : Prop :=\n    (∀ a, Matrix.PosSemidef (effects a)) ∧ Finset.univ.sum effects = 1\n  let jointlyMeasurable (m : ℕ) (X : Type) [Fintype X] (A : X → Type)\n      [∀ x, Fintype (A x)] (M : (x : X) → A x → Matrix (Fin m) (Fin m) ℂ) : Prop :=\n    ∃ G : ((x : X) → A x) → Matrix (Fin m) (Fin m) ℂ,\n      isPOVM m ((x : X) → A x) G ∧\n        ∀ x a,\n          (Finset.univ.filter (fun (g : (x : X) → A x) => g x = a)).sum G = M x a\n  exact ∀ (d : ℕ), 2 < d →\n    ∀ (X : Type) [Fintype X] (A : X → Type) [∀ x, Fintype (A x)],\n      Convex ℝ { M : (x : X) → A x → Matrix (Fin d) (Fin d) ℂ |\n        (∀ x, isPOVM d (A x) (M x)) ∧\n        ¬ jointlyMeasurable d X A M ∧\n        ∀ (n : ℕ), 2 ≤ n → n < d →\n          ∀ V : Matrix (Fin d) (Fin n) ℂ, Matrix.conjTranspose V * V = 1 →\n            jointlyMeasurable n X A (fun x a => Matrix.conjTranspose V * M x a * V) }\n",
+    "state": "preparing",
+    "target_digest": "b53f6494db5c7171079bb2f05a099cb22bb9ec31b5655a43d43a322321ad2795"
+  },
+  "target_id": "proposition"
+}

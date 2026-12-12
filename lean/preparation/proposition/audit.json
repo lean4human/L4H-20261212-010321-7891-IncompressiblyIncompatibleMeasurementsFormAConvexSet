@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty setting type produces the empty assemblage, which is jointly measurable. An empty outcome type at a setting prevents its sum from being the identity in positive dimension.",
+      "clause": "finite-label-domains",
+      "conclusion": "A separate convexity assertion is made for the strict class in each fixed ambient dimension and finite labelled scenario.",
+      "definitions": "The setting labels use a finite type and each outcome type has a separate finiteness instance. A finite type gives the equivalent representation of a finite label set.",
+      "dependencies": "Finite types supply the sums over individual outcomes and dependent lists. The convexity assertion uses the induced real vector space on the fixed family of complex matrices.",
+      "hypotheses": "The ambient dimension is a natural number strictly above two, as the problem concerns truncation to a nontrivial proper subspace.",
+      "nonvacuity": "The paper supplies a three-dimensional example with two settings and three outcomes per setting. Its data lie inside the quantified domain.",
+      "quantifiers": "The ambient dimension is universally quantified before the setting type and its dependent family of outcome types. Every candidate and every convex combination share that data.",
+      "scope_and_credit": "The finite-dimensional and labelled setting follows Sections Two and Three. Section Six supplies the conjecture for this setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An effect may be zero, as the paper requires semidefiniteness. An empty outcome sum is zero, so it cannot normalize to the identity in positive dimension.",
+      "clause": "povm-effects-and-normalization",
+      "conclusion": "The local predicate represents a POVM on each finite outcome type, and the target requires it separately at each setting.",
+      "definitions": "A complex positive semidefinite matrix is Hermitian and positive in the matrix sense. The matrix numeral one denotes the identity on the relevant space.",
+      "dependencies": "The Lean predicate uses Mathlib matrix positivity on complex effects with the ComplexOrder scope. The finite outcome sum and matrix identity express the normalization.",
+      "hypotheses": "The positivity and normalization conditions are requirements for the original assemblage and for any family designated as a parent POVM.",
+      "nonvacuity": "The effects in the paper’s three-dimensional construction are POVM effects and furnish a scenario satisfying these constraints.",
+      "quantifiers": "Every effect is positive semidefinite and the sum condition holds at every setting, with the sum taken over its own finite outcomes.",
+      "scope_and_credit": "The definitions follow the paper’s Section Two, including the description of effects as Hermitian positive semidefinite matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one setting, the original POVM serves as its own parent. With no settings, the unique outcome list receives the identity, supplying a parent for the empty family.",
+      "clause": "joint-parent-and-marginals",
+      "conclusion": "The finite equality in Lean is the paper’s marginal identity with its sides reversed. Equality symmetry preserves the definition.",
+      "definitions": "A parent outcome is a dependent list choosing one outcome at every setting. Filtering those lists at a fixed coordinate represents the marginal.",
+      "dependencies": "The local predicate uses the same POVM predicate as for the original effects, and finite filtering realizes the sum over all other coordinates.",
+      "hypotheses": "The parent must itself be positive and normalized. Each of its coordinate marginals is constrained to equal the corresponding effect.",
+      "nonvacuity": "The paper gives joint examples in Section Two and shows that every two-dimensional compression of the Appendix A witness has a parent.",
+      "quantifiers": "The existential parent occurs before the universal setting and outcome quantifiers. One parent must supply all the margins for the family in a given space.",
+      "scope_and_credit": "The parent outcome list and marginal identity come from the paragraph surrounding Equation One in Section Two of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A jointly measurable ambient assemblage may remain jointly measurable in every subspace. It is excluded from the class by the ambient negation.",
+      "clause": "ambient-incompatibility",
+      "conclusion": "Lean’s central negated conjunct imposes the strict class membership required by Section Three, subsection A.",
+      "definitions": "Ambient incompatibility is the absence of a parent POVM for the assemblage in the original dimension.",
+      "dependencies": "The negation is applied to the same parent predicate used for the compressed family. Its dimension argument determines which space the effects inhabit.",
+      "hypotheses": "Each member is an assemblage of valid POVMs and must be incompatible in the ambient space as well as jointly measurable after every allowed compression.",
+      "nonvacuity": "Appendix A, Observation One, supplies a qutrit assemblage incompatible on the full space despite compatibility on each qubit subspace.",
+      "quantifiers": "For each member of the fixed-label class, joint measurability of the full assemblage is negated before compression dimensions and isometries are quantified.",
+      "scope_and_credit": "Section Three, subsection A explicitly starts with an incompatible assemblage. The broader compression-compatibility condition includes ambient-compatible assemblages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives scalar outcome probabilities with a product joint distribution. Dimension two is included and the full ambient dimension is excluded.",
+      "clause": "all-proper-subspace-compressions",
+      "conclusion": "Each compressed effect is obtained by multiplying by the adjoint on the left and by the isometry on the right. The resulting whole family must have one joint parent.",
+      "definitions": "Take the first columns of the unitary in Equation Three to obtain the embedding. Conversely, complete an isometry’s columns to an orthonormal basis to recover such a unitary.",
+      "dependencies": "Rectangular complex matrices encode linear isometries in orthonormal coordinates. The equation with the adjoint imposes orthonormal columns and the joint parent ensures the compressed marginals.",
+      "hypotheses": "The output dimension is at least two and strictly below the ambient dimension. The adjoint times the isometry is the identity on the output space.",
+      "nonvacuity": "For ambient dimension three the allowed compressed dimension is two, precisely the range covered by the witness in Section Three, subsection A and Appendix A.",
+      "quantifiers": "For each member, every integer dimension in the indicated range and every isometry of that size is tested. The parent may depend on the dimension and the isometry.",
+      "scope_and_credit": "Equation Three and Section Three, subsection A quantify all allowed subspaces. The channel equivalence discussed later in that subsection is a distinct question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero and one return the original endpoints. Empty classes are convex in Lean, so the universal assertion can still be tested using a nonempty fixed-label class.",
+      "clause": "real-convexity",
+      "conclusion": "The question proposes that the mixture still belongs to the strict class. The frozen proposition states that positive conjecture directly.",
+      "definitions": "The real vector space operations act pointwise on the dependent family. The two Lean weights can be written as one parameter and its complement.",
+      "dependencies": "Mathlib real convexity expresses the exact two-point closure condition. The appendix witness enters the possible disproof, while the proposition itself imports only Mathlib.",
+      "hypotheses": "Both input measurement assemblages belong to the strict class and have the same finite setting and outcome labels.",
+      "nonvacuity": "Observation One supplies the needed nonempty qutrit class. The import record explains how averaging outcome relabelings yields an ambient-compatible mixture.",
+      "quantifiers": "For every fixed labelled scenario, convexity tests every pair of members and every pair of nonnegative real weights whose sum is one.",
+      "scope_and_credit": "The convexity conjecture is the middle sentence of the Section Six paragraph that begins “Another direction”. The next sentence asks separately about the other classes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "86e80a5add5f78ed7f00aa04cc1b72355b53a9baa8d269efe75f27ab3d609a68",
+  "repository": "lean4human/L4H-20261212-010321-7891-IncompressiblyIncompatibleMeasurementsFormAConvexSet",
+  "reviewer_operation": "site-review-GDpiuSJHdJzP3x-ozC_QnqCqz1FwrE2tczYFaHHU_6Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the finite dimensions and shared labels, the original measurement constraints, the parent and all its marginals, the absence of an ambient parent, compatibility under every proper nontrivial compression, and the positive convexity assertion. Sections Two and Three supply the definitions. The middle sentence of the Section Six paragraph is the complete conjecture being registered. Appendix A gives a witness of nonemptiness, and the neighboring questions have independent scope.",
+  "source_digest": "6826754d8dd536bcaac36ab4f9c5255e76f2560e3e94aac3a54bb574cad35355",
+  "target_id": "proposition"
+}
